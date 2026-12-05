@@ -3,35 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#061224">
-  <title>Xtreme Informática - Pagos y Contacto</title>
+  <meta name="theme-color" content="#060d1f">
+  <title>Xtreme Informática | Pagos y Contacto</title>
   <style>
     /* =========================================================
        VARIABLES Y PALETA TECNOLÓGICA EN AZUL OSCURO
        ========================================================= */
     :root {
-      --bg-start: #061224;
-      --bg-end: #0d2342;
-      --card-bg: rgba(15, 35, 66, 0.85);
+      --bg-start: #060d1f;
+      --bg-end: #0b1730;
+      --card-bg: rgba(12, 25, 51, 0.84);
       --card-border: rgba(56, 189, 248, 0.22);
-      --card-border-hover: rgba(56, 189, 248, 0.45);
-      --surface-dark: rgba(6, 18, 36, 0.65);
+      --card-border-hover: rgba(56, 189, 248, 0.48);
+      --surface-dark: rgba(6, 13, 31, 0.72);
       --accent-cyan: #38bdf8;
       --accent-blue: #2563eb;
-      --accent-blue-dark: #1d4ed8;
+      --mp-blue: #009ee3;
+      --mp-blue-dark: #007eb5;
       --success: #10b981;
       --success-dark: #059669;
-      --whatsapp: #25D366;
+      --whatsapp: #25d366;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --radius-card: 20px;
       --radius-btn: 14px;
-      --shadow-main: 0 20px 44px rgba(2, 8, 20, 0.55);
+      --shadow-card: 0 20px 44px rgba(2, 6, 18, 0.55);
     }
 
     /* =========================================================
-       RESET Y BASE MOBILE-FIRST
+       RESET Y BASE MOBILE-FIRST (CERO DEPENDENCIAS EXTERNAS)
        ========================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -48,7 +49,8 @@
       color: var(--text-primary);
       background-color: var(--bg-start);
       background-image:
-        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.16), transparent 52%),
+        radial-gradient(circle at 90% 90%, rgba(37, 99, 235, 0.14), transparent 48%),
         linear-gradient(165deg, var(--bg-start) 0%, var(--bg-end) 100%);
       background-attachment: fixed;
       line-height: 1.45;
@@ -59,7 +61,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 28px 16px 36px;
+      padding: 24px 16px 36px;
     }
 
     .app-container {
@@ -67,8 +69,8 @@
       max-width: 420px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      animation: fadeUp 0.4s ease-out both;
+      gap: 16px;
+      animation: fadeUp 0.35s ease-out both;
     }
 
     @keyframes fadeUp {
@@ -83,81 +85,79 @@
     }
 
     /* =========================================================
-       1. ENCABEZADO Y RECUADRO DEL LOGO PAREJO DE BORDE A BORDE
+       1. ENCABEZADO: LOGO RECTANGULAR PAREJO + SUBTÍTULO LIMPIO
        ========================================================= */
     .header {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 12px;
     }
 
     .logo-box {
       width: 220px;
       max-width: 85%;
-      margin: 0 auto 10px;
+      height: auto;
       padding: 0;
-      overflow: hidden;
       border-radius: 16px;
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      background-color: #181c24;
-      box-shadow: 0 10px 26px rgba(2, 8, 20, 0.45), 0 0 16px rgba(56, 189, 248, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      background: #0c1933;
       line-height: 0;
     }
 
     .logo-img {
+      display: block;
       width: 100%;
       height: auto;
-      display: block;
     }
 
     .logo-fallback {
       display: none;
       width: 100%;
-      background-color: #181c24;
-      padding: 18px 24px;
+      padding: 18px 20px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
       gap: 4px;
+      background: linear-gradient(145deg, #0c1933 0%, #102447 100%);
       line-height: 1.15;
     }
 
     .fallback-main {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: #ffffff;
     }
 
     .fallback-sub {
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.24em;
       color: var(--accent-cyan);
     }
 
-    .brand-subtitle {
-      font-size: 1.05rem;
+    .page-subtitle {
+      font-size: 1rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
-      color: var(--text-secondary);
-      margin-top: 2px;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
     }
 
     /* =========================================================
-       2. TARJETA DE DATOS PARA TRANSFERIR
+       2. TARJETA PRINCIPAL DE PAGO ("DATOS PARA TRANSFERIR")
        ========================================================= */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-card);
       padding: 20px;
-      box-shadow: var(--shadow-main);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -167,9 +167,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent-cyan);
     }
@@ -179,13 +179,13 @@
       height: 8px;
       border-radius: 50%;
       background-color: var(--accent-cyan);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
       flex-shrink: 0;
     }
 
     .alias-box {
       background: var(--surface-dark);
-      border: 1px solid rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.2);
       border-radius: var(--radius-btn);
       padding: 16px 14px;
       text-align: center;
@@ -199,7 +199,7 @@
     }
 
     .alias-value {
-      font-size: 1.75rem;
+      font-size: 1.78rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       color: var(--text-primary);
@@ -207,36 +207,44 @@
       user-select: all;
     }
 
-    .btn-copy {
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Botón 1: Copiar Alias */
+    .btn-primary {
       width: 100%;
+      min-height: 50px;
       border: none;
       border-radius: var(--radius-btn);
-      padding: 15px 18px;
+      padding: 13px 18px;
       background: linear-gradient(135deg, #0ea5e9 0%, var(--accent-blue) 100%);
       color: #ffffff;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.34);
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .btn-copy:hover {
-      box-shadow: 0 12px 26px rgba(14, 165, 233, 0.42);
+    .btn-primary:hover {
+      box-shadow: 0 12px 26px rgba(14, 165, 233, 0.44);
     }
 
-    .btn-copy:active {
+    .btn-primary:active {
       transform: scale(0.98);
     }
 
-    .btn-copy.copied {
+    .btn-primary.copied {
       background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
-      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.36);
     }
 
     .btn-copy-icon {
@@ -246,17 +254,76 @@
       display: block;
     }
 
+    /* Botón 2: Pagar con Mercado Pago */
+    .btn-mp {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-btn);
+      padding: 12px 18px;
+      background: linear-gradient(135deg, #00b1ea 0%, var(--mp-blue) 55%, var(--mp-blue-dark) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 22px rgba(0, 158, 227, 0.32);
+      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-mp:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 12px 26px rgba(0, 158, 227, 0.42);
+    }
+
+    .btn-mp:active {
+      transform: scale(0.98);
+    }
+
+    /* Pastilla blanca de alto contraste para mp.png */
+    .mp-icon-badge {
+      background: #ffffff;
+      border-radius: 999px;
+      width: 38px;
+      height: 24px;
+      padding: 2px 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    .mp-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .mp-icon-svg {
+      width: 24px;
+      height: 16px;
+      flex-shrink: 0;
+      display: none;
+    }
+
     .helper-text {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-secondary);
-      margin-top: -4px;
+      margin-top: -2px;
     }
 
     .divider {
       height: 1px;
       width: 100%;
-      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.25), transparent);
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.26), transparent);
       margin: 2px 0;
     }
 
@@ -286,7 +353,7 @@
     }
 
     /* =========================================================
-       3. BOTONES DE CONTACTO Y REDES SOCIALES
+       3. SECCIÓN DE CONTACTO Y REDES SOCIALES
        ========================================================= */
     .links-stack {
       display: flex;
@@ -305,15 +372,15 @@
       border-radius: var(--radius-card);
       text-decoration: none;
       color: var(--text-primary);
-      box-shadow: 0 12px 26px rgba(2, 8, 20, 0.35);
+      box-shadow: 0 12px 26px rgba(2, 6, 18, 0.36);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .social-btn:hover {
       border-color: var(--card-border-hover);
-      background: rgba(19, 44, 82, 0.92);
+      background: rgba(16, 34, 68, 0.92);
     }
 
     .social-btn:active {
@@ -349,17 +416,17 @@
     .social-icon-wrap.whatsapp {
       background: rgba(37, 211, 102, 0.16);
       color: var(--whatsapp);
-      border: 1px solid rgba(37, 211, 102, 0.3);
+      border: 1px solid rgba(37, 211, 102, 0.32);
     }
 
     .social-icon-wrap.instagram {
-      background: linear-gradient(135deg, rgba(254, 218, 117, 0.16), rgba(214, 41, 118, 0.2), rgba(79, 91, 213, 0.2));
-      border: 1px solid rgba(214, 41, 118, 0.32);
+      background: linear-gradient(135deg, rgba(254, 218, 117, 0.16), rgba(214, 41, 118, 0.22), rgba(79, 91, 213, 0.22));
+      border: 1px solid rgba(214, 41, 118, 0.34);
     }
 
     .social-svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
       display: block;
     }
@@ -373,7 +440,7 @@
     }
 
     .social-name {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text-primary);
       line-height: 1.25;
@@ -394,25 +461,31 @@
     }
 
     /* =========================================================
-       4. TOAST FLOTANTE Y PIE DE PÁGINA
+       4. NOTIFICACIÓN FLOTANTE (TOAST) Y PIE DE PÁGINA
        ========================================================= */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 24px;
-      transform: translate(-50%, 20px);
+      bottom: 22px;
+      transform: translate(-50%, 24px);
+      max-width: calc(100vw - 32px);
       background: rgba(16, 185, 129, 0.96);
       color: #ffffff;
       padding: 11px 18px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
       z-index: 100;
-      white-space: nowrap;
+    }
+
+    .toast.toast-mp {
+      background: rgba(0, 146, 214, 0.97);
     }
 
     .toast.show {
@@ -422,9 +495,9 @@
 
     .footer {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      padding-top: 4px;
+      padding-top: 2px;
     }
   </style>
 </head>
@@ -432,7 +505,7 @@
   <main class="app-container">
 
     <!-- =======================================================
-         1. ENCABEZADO CON LOGO RECTANGULAR PAREJO
+         1. ENCABEZADO (LOGO RECTANGULAR + PAGOS Y CONTACTO)
          ======================================================= -->
     <header class="header">
       <div class="logo-box">
@@ -449,7 +522,7 @@
         </div>
       </div>
 
-      <h1 class="brand-subtitle">Pagos y Contacto</h1>
+      <h1 class="page-subtitle">Pagos y Contacto</h1>
     </header>
 
     <!-- =======================================================
@@ -466,13 +539,55 @@
         <div class="alias-value" id="aliasText">mauroc.fw</div>
       </div>
 
-      <button type="button" class="btn-copy" id="copyBtn" aria-live="polite">
-        <svg id="copyIcon" class="btn-copy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        <span id="copyBtnText">Copiar Alias</span>
-      </button>
+      <div class="actions-stack">
+        <!-- Botón 1: Copiar Alias -->
+        <button type="button" class="btn-primary" id="copyBtn" aria-live="polite">
+          <svg
+            id="copyIcon"
+            class="btn-copy-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyBtnText">Copiar Alias</span>
+        </button>
+
+        <!-- Botón 2: Pagar con Mercado Pago -->
+        <button type="button" class="btn-mp" id="mpBtn">
+          <span class="mp-icon-badge" aria-hidden="true">
+            <img
+              src="mp.png"
+              alt="Mercado Pago"
+              class="mp-icon-img"
+              onerror="this.style.display='none'; document.getElementById('mpIconFallback').style.display='block';"
+            >
+            <!-- Respaldo SVG del saludo de manos por si mp.png aún no está cargado -->
+            <svg
+              id="mpIconFallback"
+              class="mp-icon-svg"
+              width="24"
+              height="16"
+              viewBox="0 0 36 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <ellipse cx="18" cy="12" rx="16.5" ry="10.5" fill="#29B6F6" stroke="#001E7A" stroke-width="1.8"></ellipse>
+              <path d="M4.2 8.2C7.4 9.5 10.6 9.6 13.6 8.3C15.5 7.4 18.4 6.8 21.1 7.8C23.9 8.8 26.8 9.2 31.8 8.2C32.8 9.5 33.4 10.9 33.5 12.3C30.4 13.2 28.4 13.9 26.5 15.1C24.5 17.7 21.4 18.5 18.8 18.1C15.6 18.9 11.4 17.6 9.8 15.2C7.5 14 5.2 13.3 2.5 12.4C2.6 10.9 3.2 9.4 4.2 8.2Z" fill="#FFFFFF" stroke="#001E7A" stroke-width="1.5" stroke-linejoin="round"></path>
+              <path d="M13.4 8.5L11.5 10.8C12.3 11.7 13.9 11.7 15.1 10.6L16.8 9.2C18.2 8.4 19.6 9.1 21 10.4L25.5 14.5" stroke="#001E7A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span>Pagar con Mercado Pago</span>
+        </button>
+      </div>
 
       <p class="helper-text">Listo para pegar en tu billetera o home banking</p>
 
@@ -491,7 +606,7 @@
     </section>
 
     <!-- =======================================================
-         3. BOTONES DE CONTACTO Y REDES
+         3. CONTACTO DIRECTO Y REDES SOCIALES
          ======================================================= -->
     <section class="links-stack" aria-label="Contacto directo y redes sociales">
       <!-- WhatsApp directo -->
@@ -502,13 +617,13 @@
         class="social-btn whatsapp-btn"
       >
         <span class="social-icon-wrap whatsapp" aria-hidden="true">
-          <svg class="social-svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="social-svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.33 4.99L2 22l5.14-1.35a9.96 9.96 0 0 0 4.89 1.28h.01c5.52 0 10.01-4.49 10.01-10.01S17.55 2 12.03 2zm5.83 14.23c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.62-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.31.61-.39.81-.39.2 0 .41.01.59.01.19.01.45-.07.7.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.62.18.31.79 1.3 1.69 2.11 1.16 1.04 2.14 1.36 2.45 1.51.31.15.49.13.67-.08.18-.2.77-.9.97-1.21.2-.31.41-.26.69-.15.28.1 1.77.83 2.07.98.31.15.51.23.59.36.08.13.08.75-.17 1.45z"/>
           </svg>
         </span>
         <span class="social-text">
           <span class="social-name">Enviar comprobante por WhatsApp</span>
-          <span class="social-sub">3777 23-3450 · Chat directo</span>
+          <span class="social-sub">3777 233450</span>
         </span>
         <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="9 18 15 12 9 6"></polyline>
@@ -523,7 +638,7 @@
         class="social-btn instagram-btn"
       >
         <span class="social-icon-wrap instagram" aria-hidden="true">
-          <svg class="social-svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <svg class="social-svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
             <defs>
               <linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#feda75"/>
@@ -557,25 +672,37 @@
 
   </main>
 
-  <!-- Aviso flotante (toast) al copiar -->
-  <div id="copyToast" class="toast" role="status" aria-live="polite">
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
     ¡Alias mauroc.fw copiado!
   </div>
 
   <script>
     (function () {
       const ALIAS = 'mauroc.fw';
+      const MP_WEB_URL = 'https://www.mercadopago.com.ar/home';
+      const MP_ANDROID_INTENT =
+        'intent://home#Intent;scheme=mercadopago;package=com.mercadopago.wallet;S.browser_fallback_url=https%3A%2F%2Fwww.mercadopago.com.ar%2Fhome;end';
+      const MP_IOS_SCHEME = 'mercadopago://home';
+
       const copyBtn = document.getElementById('copyBtn');
       const copyBtnText = document.getElementById('copyBtnText');
       const copyIcon = document.getElementById('copyIcon');
-      const copyToast = document.getElementById('copyToast');
+      const mpBtn = document.getElementById('mpBtn');
+      const toastEl = document.getElementById('toast');
 
-      const ICON_COPY = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+      const ICON_COPY =
+        '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+        '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
       const ICON_CHECK = '<polyline points="20 6 9 17 4 12"></polyline>';
 
-      let resetTimer = null;
+      let btnResetTimer = null;
+      let toastTimer = null;
 
-      function copyText(text) {
+      /**
+       * Copia texto al portapapeles con respaldo universal via textarea + execCommand.
+       */
+      function copyToClipboard(text) {
         if (navigator.clipboard && window.isSecureContext) {
           return navigator.clipboard.writeText(text).catch(function () {
             return fallbackCopy(text);
@@ -592,43 +719,148 @@
             textarea.setAttribute('readonly', '');
             textarea.style.position = 'fixed';
             textarea.style.top = '-9999px';
+            textarea.style.left = '-9999px';
             textarea.style.opacity = '0';
             document.body.appendChild(textarea);
             textarea.focus();
             textarea.select();
-            const ok = document.execCommand('copy');
+            textarea.setSelectionRange(0, text.length);
+            const copied = document.execCommand('copy');
             document.body.removeChild(textarea);
-            ok ? resolve() : reject(new Error('No se pudo copiar'));
+            if (copied) {
+              resolve();
+            } else {
+              reject(new Error('No se pudo copiar'));
+            }
           } catch (err) {
             reject(err);
           }
         });
       }
 
-      function showCopiedState() {
-        clearTimeout(resetTimer);
+      /**
+       * Selecciona visualmente el alias si el navegador bloquea el portapapeles.
+       */
+      function selectAliasFallback() {
+        try {
+          const aliasNode = document.getElementById('aliasText');
+          const range = document.createRange();
+          range.selectNodeContents(aliasNode);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        } catch (err) {
+          // Sin acción adicional si falla la selección
+        }
+      }
+
+      /**
+       * Muestra la notificación flotante inferior.
+       */
+      function showToast(message, isMpStyle, durationMs) {
+        clearTimeout(toastTimer);
+        toastEl.textContent = message;
+        toastEl.classList.toggle('toast-mp', Boolean(isMpStyle));
+        toastEl.classList.add('show');
+
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, durationMs || 2600);
+      }
+
+      /**
+       * Muestra confirmación temporal en el botón principal de copiado.
+       */
+      function setCopyButtonSuccess() {
+        clearTimeout(btnResetTimer);
         copyBtn.classList.add('copied');
         copyBtnText.textContent = '¡Alias copiado!';
         copyIcon.innerHTML = ICON_CHECK;
-        copyToast.classList.add('show');
 
-        resetTimer = setTimeout(function () {
+        btnResetTimer = setTimeout(function () {
           copyBtn.classList.remove('copied');
           copyBtnText.textContent = 'Copiar Alias';
           copyIcon.innerHTML = ICON_COPY;
-          copyToast.classList.remove('show');
         }, 2400);
       }
 
+      /**
+       * Abre la app de Mercado Pago según plataforma con respaldo web.
+       */
+      function openMercadoPago() {
+        try {
+          const ua = navigator.userAgent || '';
+          const isAndroid = /Android/i.test(ua);
+          const isIOS =
+            /iPhone|iPad|iPod/i.test(ua) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+          if (isAndroid) {
+            window.location.href = MP_ANDROID_INTENT;
+            return;
+          }
+
+          if (isIOS) {
+            let appOpened = false;
+            const startedAt = Date.now();
+
+            const cleanup = function () {
+              document.removeEventListener('visibilitychange', onHide);
+              window.removeEventListener('pagehide', onHide);
+              clearTimeout(iosFallbackTimer);
+            };
+
+            const onHide = function () {
+              if (document.hidden || document.visibilityState === 'hidden') {
+                appOpened = true;
+                cleanup();
+              }
+            };
+
+            document.addEventListener('visibilitychange', onHide);
+            window.addEventListener('pagehide', onHide);
+
+            window.location.href = MP_IOS_SCHEME;
+
+            const iosFallbackTimer = setTimeout(function () {
+              cleanup();
+              if (!appOpened && !document.hidden && Date.now() - startedAt < 2200) {
+                window.location.href = MP_WEB_URL;
+              }
+            }, 1400);
+            return;
+          }
+
+          // Escritorio: abre Mercado Pago web en nueva pestaña
+          window.open(MP_WEB_URL, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+          window.open(MP_WEB_URL, '_blank', 'noopener,noreferrer');
+        }
+      }
+
+      // Evento 1: Copiar Alias
       copyBtn.addEventListener('click', function () {
-        copyText(ALIAS).then(showCopiedState).catch(function () {
-          const range = document.createRange();
-          const aliasNode = document.getElementById('aliasText');
-          range.selectNodeContents(aliasNode);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-        });
+        copyToClipboard(ALIAS)
+          .then(function () {
+            setCopyButtonSuccess();
+            showToast('¡Alias mauroc.fw copiado!', false, 2400);
+          })
+          .catch(function () {
+            selectAliasFallback();
+            showToast('Alias seleccionado: mauroc.fw', false, 2600);
+          });
+      });
+
+      // Evento 2: Copiar Alias y abrir Mercado Pago
+      mpBtn.addEventListener('click', function () {
+        copyToClipboard(ALIAS)
+          .catch(function () {
+            selectAliasFallback();
+          })
+          .finally(function () {
+            showToast('¡Alias mauroc.fw copiado! Abriendo Mercado Pago...', true, 3000);
+            setTimeout(openMercadoPago, 350);
+          });
       });
     })();
   </script>
