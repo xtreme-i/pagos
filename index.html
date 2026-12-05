@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071226">
+  <title>Xtreme Informática | Pagos y Contacto</title>
+  <style>
+    /* =========================================================
+       PALETA DE COLORES — AZUL OSCURO TECNOLÓGICO
+       ========================================================= */
+    :root {
+      --bg-deep: #071226;
+      --bg-mid: #0b1c3a;
+      --card-bg: rgba(14, 34, 66, 0.82);
+      --card-border: rgba(56, 189, 248, 0.18);
+      --card-border-strong: rgba(56, 189, 248, 0.34);
+      --surface-inner: rgba(7, 18, 38, 0.68);
+      --accent-cyan: #38bdf8;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --success: #10b981;
+      --success-dark: #059669;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-logo: 14px;
+      --shadow-card: 0 22px 48px rgba(2, 8, 22, 0.6);
+    }
+
+    /* =========================================================
+       RESET Y BASE MOBILE-FIRST
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% -12%, rgba(37, 99, 235, 0.3), transparent 56%),
+        radial-gradient(circle at 92% 88%, rgba(56, 189, 248, 0.14), transparent 46%),
+        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      background-attachment: fixed;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px 36px;
+    }
+
+    /* Contenedor principal centrado con animación de entrada sutil */
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================
+       1. ENCABEZADO CON CONTENEDOR RECTANGULAR PARA EL LOGO
+       ========================================================= */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    /* Contenedor rectangular horizontal (256px x 88px) */
+    .logo-rect-badge {
+      width: 256px;
+      max-width: 100%;
+      height: 88px;
+      border-radius: var(--radius-logo);
+      background: linear-gradient(145deg, rgba(19, 44, 84, 0.92), rgba(7, 18, 38, 0.94));
+      border: 1px solid var(--card-border-strong);
+      box-shadow:
+        0 14px 30px rgba(2, 8, 22, 0.55),
+        0 0 22px rgba(56, 189, 248, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      padding: 10px 16px;
+      display: block;
+    }
+
+    /* Emblema tipográfico horizontal de respaldo si aún no existe logo.png */
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .fallback-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.35));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .fallback-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.1;
+    }
+
+    .fallback-top {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+    }
+
+    .fallback-bottom {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent-cyan);
+      margin-top: 3px;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: -6px;
+    }
+
+    /* =========================================================
+       2. TARJETA PRINCIPAL — DATOS PARA TRANSFERIR
+       ========================================================= */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    .alias-box {
+      background: var(--surface-inner);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .alias-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .alias-value {
+      font-size: 1.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      word-break: break-all;
+      user-select: all;
+    }
+
+    /* Botón principal de copiado rápido */
+    .btn-copy {
+      width: 100%;
+      min-height: 56px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.36);
+      transition: transform 0.15s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-copy:hover {
+      background: linear-gradient(135deg, var(--accent-blue-hover) 0%, #0369a1 100%);
+    }
+
+    .btn-copy:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copy.copied {
+      background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.36);
+    }
+
+    .btn-copy svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .copy-feedback {
+      min-height: 18px;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--success);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.visible {
+      opacity: 1;
+    }
+
+    /* Datos de verificación de la cuenta */
+    .details-list {
+      margin-top: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .detail-label {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* =========================================================
+       3. BOTONES DE CONTACTO Y REDES
+       ========================================================= */
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 68px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .social-btn.whatsapp-btn:hover {
+      border-color: rgba(37, 211, 102, 0.48);
+      background: rgba(18, 43, 76, 0.9);
+    }
+
+    .social-btn.instagram-btn:hover {
+      border-color: rgba(225, 48, 108, 0.45);
+      background: rgba(18, 43, 76, 0.9);
+    }
+
+    .social-btn:active {
+      transform: scale(0.985);
+    }
+
+    .social-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-icon.whatsapp {
+      background: rgba(37, 211, 102, 0.15);
+      border: 1px solid rgba(37, 211, 102, 0.34);
+      color: #25D366;
+    }
+
+    .social-icon.instagram {
+      background: rgba(225, 48, 108, 0.14);
+      border: 1px solid rgba(225, 48, 108, 0.32);
+    }
+
+    .social-icon svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .social-text {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .social-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .social-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .chevron {
+      width: 19px;
+      height: 19px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       4. PIE DE PÁGINA
+       ========================================================= */
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+
+    <!-- =======================================================
+         1. ENCABEZADO CON LOGO RECTANGULAR
+         ======================================================= -->
+    <header class="header">
+      <div class="logo-rect-badge">
+        <!-- Recordatorio: colocá tu archivo "logo.png" en la misma carpeta que este index.html -->
+        <img
+          src="logo.png"
+          alt="Xtreme Informática"
+          class="logo-img"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+        >
+        <!-- Respaldo horizontal automático si todavía no se subió logo.png -->
+        <div id="logoFallback" class="logo-fallback" aria-label="Xtreme Informática">
+          <span class="fallback-mark">XI</span>
+          <span class="fallback-wordmark">
+            <span class="fallback-top">XTREME</span>
+            <span class="fallback-bottom">INFORMÁTICA</span>
+          </span>
+        </div>
+      </div>
+
+      <h1 class="brand-title">Xtreme Informática</h1>
+      <p class="brand-subtitle">Pagos y Contacto</p>
+    </header>
+
+    <!-- =======================================================
+         2. SECCIÓN DE PAGO — TRANSFERENCIA
+         ======================================================= -->
+    <section class="card" aria-label="Datos para transferir">
+      <div class="card-eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Datos para transferir</span>
+      </div>
+
+      <div class="alias-box">
+        <span class="alias-label">Alias para transferir</span>
+        <div class="alias-value" id="aliasText">mauroc.fw</div>
+      </div>
+
+      <button type="button" class="btn-copy" id="copyBtn" aria-live="polite">
+        <svg id="copyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="copyBtnText">Copiar Alias</span>
+      </button>
+
+      <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">
+        Listo para pegar en tu billetera o home banking
+      </div>
+
+      <div class="details-list">
+        <div class="detail-row">
+          <span class="detail-label">Titular</span>
+          <span class="detail-value">Cardozo Mauro Alberto</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Billetera / Entidad</span>
+          <span class="detail-value">Fiwind</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. BOTONES DE CONTACTO Y REDES
+         ======================================================= -->
+    <section class="links-stack" aria-label="Contacto directo y redes sociales">
+      <!-- WhatsApp directo con mensaje precargado -->
+      <a
+        href="https://wa.me/5493777233450?text=%C2%A1Hola!%20Te%20env%C3%ADo%20el%20comprobante%20de%20transferencia"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-btn whatsapp-btn"
+      >
+        <span class="social-icon whatsapp" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.33 4.99L2 22l5.14-1.35a9.96 9.96 0 0 0 4.89 1.28h.01c5.52 0 10.01-4.49 10.01-10.01S17.55 2 12.03 2zm5.83 14.23c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.62-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.31.61-.39.81-.39.2 0 .41.01.59.01.19.01.45-.07.7.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.62.18.31.79 1.3 1.69 2.11 1.16 1.04 2.14 1.36 2.45 1.51.31.15.49.13.67-.08.18-.2.77-.9.97-1.21.2-.31.41-.26.69-.15.28.1 1.77.83 2.07.98.31.15.51.23.59.36.08.13.08.75-.17 1.45z"/>
+          </svg>
+        </span>
+        <span class="social-text">
+          <span class="social-name">Enviar comprobante por WhatsApp</span>
+          <span class="social-sub">Chat directo con Xtreme Informática</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <!-- Instagram directo -->
+      <a
+        href="https://www.instagram.com/xtreme_informatica/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-btn instagram-btn"
+      >
+        <span class="social-icon instagram" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#feda75"/>
+                <stop offset="25%" stop-color="#fa7e1e"/>
+                <stop offset="55%" stop-color="#d62976"/>
+                <stop offset="80%" stop-color="#962fbf"/>
+                <stop offset="100%" stop-color="#4f5bd5"/>
+              </linearGradient>
+            </defs>
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igGrad)" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="4.2" stroke="url(#igGrad)" stroke-width="2.2"/>
+            <circle cx="17.6" cy="6.4" r="1.3" fill="url(#igGrad)"/>
+          </svg>
+        </span>
+        <span class="social-text">
+          <span class="social-name">Seguinos en Instagram</span>
+          <span class="social-sub">@xtreme_informatica</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- =======================================================
+         4. PIE DE PÁGINA
+         ======================================================= -->
+    <footer class="footer">
+      Xtreme Informática
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const ALIAS = 'mauroc.fw';
+      const copyBtn = document.getElementById('copyBtn');
+      const copyBtnText = document.getElementById('copyBtnText');
+      const copyIcon = document.getElementById('copyIcon');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      const ICON_COPY = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+      const ICON_CHECK = '<polyline points="20 6 9 17 4 12"></polyline>';
+
+      let resetTimer = null;
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        return new Promise(function (resolve, reject) {
+          try {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            ok ? resolve() : reject(new Error('No se pudo copiar'));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function showCopiedState() {
+        clearTimeout(resetTimer);
+        copyBtn.classList.add('copied');
+        copyBtnText.textContent = '¡Alias copiado!';
+        copyIcon.innerHTML = ICON_CHECK;
+        copyFeedback.classList.add('visible');
+
+        resetTimer = setTimeout(function () {
+          copyBtn.classList.remove('copied');
+          copyBtnText.textContent = 'Copiar Alias';
+          copyIcon.innerHTML = ICON_COPY;
+          copyFeedback.classList.remove('visible');
+        }, 2500);
+      }
+
+      copyBtn.addEventListener('click', function () {
+        copyText(ALIAS).then(showCopiedState).catch(function () {
+          const range = document.createRange();
+          const aliasNode = document.getElementById('aliasText');
+          range.selectNodeContents(aliasNode);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
